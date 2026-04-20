@@ -1,0 +1,195 @@
+/* Importation d'une police moderne */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+:root {
+    --bleu-principal: #0056b3;
+    --bleu-clair: #e7f1ff;
+    --blanc-pur: #ffffff;
+    --gris-joint: #f2f2f2; /* Rappelle la couleur des joints de carrelage */
+    --texte-sombre: #333;
+    --ombre: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--gris-joint);
+    color: var(--texte-sombre);
+    margin: 0;
+    padding: 0;
+}
+
+/* --- Layout du Catalogue --- */
+main {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+h1 {
+    text-align: center;
+    color: var(--bleu-principal);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 40px;
+}
+
+/* Conteneur principal des produits (Grille type carrelage) */
+.produit-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+/* Style de la "Box" Produit */
+.produit-card {
+    background: var(--blanc-pur);
+    border-radius: 4px; /* Coins légèrement arrondis pour un look moderne */
+    overflow: hidden;
+    border: 1px solid #ddd;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    padding: 15px;
+}
+
+.produit-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--ombre);
+    border-color: var(--bleu-principal);
+}
+
+.produit-card img {
+    width: 100%;
+    aspect-ratio: 1 / 1; /* Force un format carré comme un carreau */
+    object-fit: cover;
+    border-bottom: 1px solid var(--gris-joint);
+    margin-bottom: 15px;
+}
+
+.produit-card h3 {
+    margin: 10px 0;
+    font-size: 1.2rem;
+    color: var(--bleu-principal);
+}
+
+.produit-card p {
+    font-size: 0.9rem;
+    margin: 5px 0;
+    color: #666;
+}
+
+/* --- Formulaire et Inputs --- */
+form {
+    margin-top: auto; /* Pousse le bouton vers le bas */
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+input[type="number"] {
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    text-align: center;
+}
+
+/* --- Le Bouton (Action principale) --- */
+button[name="add_panier"] {
+    background-color: var(--bleu-principal);
+    color: white;
+    border: none;
+    padding: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background 0.3s;
+    text-transform: uppercase;
+}
+
+button[name="add_panier"]:hover {
+    background-color: #003d82;
+}
+
+/* Style pour le conteneur du bouton panier */
+.cart-footer {
+    text-align: center;
+    margin-top: 50px;
+    padding: 20px;
+    background: linear-gradient(to right, transparent, #e7f1ff, transparent); /* Reflet léger */
+}
+
+/* Le bouton "Voir mon panier" */
+.btn-panier {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #0056b3; /* Bleu principal */
+    color: #ffffff !important;
+    padding: 15px 35px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 50px; /* Forme pilule moderne */
+    box-shadow: 0 10px 20px rgba(0, 86, 179, 0.3);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: 2px solid transparent;
+}
+
+/* Animation au survol */
+.btn-panier:hover {
+    transform: translateY(-5px) scale(1.05);
+    background-color: #003d82;
+    box-shadow: 0 15px 30px rgba(0, 86, 179, 0.4);
+    color: #ffffff;
+}
+
+/* Icône à l'intérieur du bouton */
+.btn-panier i {
+    margin-right: 10px;
+    font-size: 1.2rem;
+}
+
+/* Effet "pulsation" discret pour attirer l'oeil */
+@keyframes pulse-blue {
+    0% { box-shadow: 0 0 0 0 rgba(0, 86, 179, 0.7); }
+    70% { box-shadow: 0 0 0 15px rgba(0, 86, 179, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(0, 86, 179, 0); }
+}
+
+.btn-panier {
+    animation: pulse-blue 3s infinite;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 600px) {
+    main {
+        padding: 0 12px;
+        margin: 20px auto;
+    }
+
+    h1 {
+        font-size: 1.3rem;
+        letter-spacing: 1px;
+        margin-bottom: 24px;
+    }
+
+    .produit-container {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 14px;
+    }
+
+    .produit-card h3 {
+        font-size: 1rem;
+    }
+
+    .btn-panier {
+        font-size: 1rem;
+        padding: 13px 24px;
+    }
+}
+
+@media (max-width: 380px) {
+    .produit-container {
+        grid-template-columns: 1fr;
+    }
+}
